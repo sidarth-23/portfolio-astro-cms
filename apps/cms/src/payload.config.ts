@@ -3,7 +3,7 @@ import { collectionOverride, globalOverride, ogImagePlugin } from "@cms/plugins/
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { mongooseAdapter } from "@payloadcms/db-mongodb";
-import { resendAdapter } from "@payloadcms/email-resend";
+import { createEmailAdapter } from "@cms/lib/email/adapter";
 import { s3Storage } from "@payloadcms/storage-s3";
 import { buildConfig } from "payload";
 import sharp from "sharp";
@@ -105,11 +105,7 @@ export default buildConfig({
   serverURL: env.PAYLOAD_PUBLIC_SERVER_URL,
   cors: [siteUrl, "https://*.pages.dev"],
   csrf: [siteUrl, "https://*.pages.dev"],
-  email: resendAdapter({
-    apiKey: env.RESEND_API_KEY,
-    defaultFromAddress: env.EMAIL_FROM_ADDRESS,
-    defaultFromName: env.EMAIL_FROM_NAME,
-  }),
+  email: createEmailAdapter(env),
   admin: {
     user: Users.slug,
     components: {

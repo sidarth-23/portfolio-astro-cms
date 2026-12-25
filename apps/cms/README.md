@@ -15,9 +15,8 @@ Copy the root `.env.cms.example` to `apps/cms/.env` and fill required values.
 Public REST reads use Payload's native access control: published content is readable
 without authentication, while authenticated CMS users can read all content.
 
-Required for auth email delivery via Resend:
+Sender details for auth emails:
 
-- `RESEND_API_KEY`
 - `EMAIL_FROM_ADDRESS`
 - `EMAIL_FROM_NAME`
 - `PAYLOAD_PUBLIC_SERVER_URL` (used to generate absolute verification/reset links)
@@ -31,8 +30,9 @@ Required for auth email delivery via Resend:
 - No migration workflow is required in local or production runtime.
 - Uses `@payloadcms/plugin-seo` for SEO metadata.
 - Uses Lexical editor for long-form content.
-- Uses `@payloadcms/email-resend` for auth emails.
-- Users collection is invite-only (first user bootstraps via admin, subsequent users created by authenticated admins). Password reset emails via Resend.
+- Uses `@payloadcms/email-nodemailer` (SMTP) for auth emails, enabled by `SMTP_HOST`, with optional `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS`.
+- Password-reset email is currently off: Resend was removed and the self-hosted mail server is not set up yet. Until `SMTP_HOST` is set, emails are only written to the log.
+- Users collection is invite-only (first user bootstraps via admin, subsequent users created by authenticated admins). Password reset emails are sent over SMTP.
 
 ## Database Workflow
 
